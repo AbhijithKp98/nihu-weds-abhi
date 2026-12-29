@@ -191,20 +191,17 @@
 
   /* ---- Entry Doors ---- */
   body.doors-locked{overflow:hidden}
-  .doors{position:fixed; inset:0; z-index:100; display:flex; cursor:pointer; background:transparent; transition:opacity .5s ease .85s, visibility .5s ease .85s}
+  .doors{position:fixed; inset:0; z-index:100; display:flex; align-items:flex-end; justify-content:center; cursor:pointer; background:#2e0909; overflow:hidden; transition:opacity .9s ease .15s, transform 1s cubic-bezier(.4,0,.2,1), visibility .9s ease .15s}
+  .doors::before{content:""; position:absolute; top:0; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:520px; background:url('assets/doors_bg.jpg') center/cover no-repeat; transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
+  .doors::after{content:""; position:absolute; top:0; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:520px; background:linear-gradient(to top, rgba(46,9,9,.85) 0%, rgba(46,9,9,.45) 26%, rgba(46,9,9,0) 52%); pointer-events:none}
   .doors.open{opacity:0; visibility:hidden; pointer-events:none}
-  .door{position:relative; width:50%; height:100%; background-color:#2b080c; background-image:url(assets/doors_bg.jpg); background-repeat:no-repeat; background-size:200% 100%; box-shadow:inset 0 0 60px rgba(0,0,0,.45); transition:transform 1.15s cubic-bezier(.65,.02,.25,1); will-change:transform}
-  .door::before{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,4,4,.35) 0%, rgba(20,4,4,.15) 45%, rgba(20,4,4,.55) 100%); pointer-events:none}
-  .door.left{background-position:left center; border-right:1px solid rgba(201,154,60,.45); transform-origin:left center}
-  .door.right{background-position:right center; border-left:1px solid rgba(201,154,60,.45); transform-origin:right center}
-  .doors.open .door.left{transform:perspective(1200px) rotateY(-102deg) translateX(-18%)}
-  .doors.open .door.right{transform:perspective(1200px) rotateY(102deg) translateX(18%)}
-  .door-cta{position:absolute; left:50%; top:50%; z-index:2; transform:translate(-50%,-50%); text-align:center; pointer-events:none; transition:opacity .35s ease, transform .35s ease; width:min(86vw,360px)}
-  .doors.open .door-cta{opacity:0; transform:translate(-50%,-50%) scale(.94)}
-  .door-cta .mono{font-family:'Pinyon Script','Cormorant Garamond',serif; font-size:clamp(54px,15vw,82px); color:#f7e7be; line-height:1.05; text-shadow:0 4px 24px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.9); animation:welcomeFade 1.1s ease-out both}
-  .door-cta .tap-hint{display:block; margin-top:10px; font-family:'Jost',system-ui,sans-serif; font-size:12px; font-weight:400; letter-spacing:.32em; text-transform:lowercase; color:#ecd9a6; text-shadow:0 2px 12px rgba(0,0,0,.9); opacity:.92; animation:doorPulse 2.4s ease-in-out infinite}
-  @keyframes welcomeFade{0%{opacity:0; transform:translateY(10px) scale(.96)}100%{opacity:1; transform:none}}
-  @keyframes doorPulse{0%,100%{opacity:.65}50%{opacity:1}}
+  .doors.open::before{transform:translateX(-50%) scale(1.05)}
+  .door-cta{position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; width:100%; padding:0 24px max(48px, env(safe-area-inset-bottom, 36px)); text-align:center; pointer-events:none; transition:opacity .45s ease, transform .55s ease}
+  .doors.open .door-cta{opacity:0; transform:translateY(12px)}
+  .door-cta .mono{font-family:'Pinyon Script','Cormorant Garamond',serif; font-size:clamp(54px,15vw,82px); color:#fff4dc; line-height:1; text-shadow:0 2px 18px rgba(30,6,6,.55); animation:welcomeFade 1.1s ease-out both}
+  .door-cta .tap-hint{display:block; margin-top:10px; font-family:'Jost',system-ui,sans-serif; font-size:12px; font-weight:400; letter-spacing:.34em; text-transform:lowercase; color:var(--gold-soft); text-shadow:0 1px 10px rgba(30,6,6,.6); animation:doorPulse 2.4s ease-in-out infinite}
+  @keyframes welcomeFade{0%{opacity:0; transform:translateY(12px)}100%{opacity:1; transform:none}}
+  @keyframes doorPulse{0%,100%{opacity:.6}50%{opacity:1}}
 </style>
 </head>
 <body class="doors-locked">
@@ -259,8 +256,6 @@
 <audio id="bgm" src="assets/flute.mp3" loop autoplay preload="auto"></audio>
 
 <div class="doors" id="doors" role="button" tabindex="0" aria-label="Open invitation">
-  <div class="door left"></div>
-  <div class="door right"></div>
   <div class="door-cta">
     <div class="mono">N &amp; A</div>
     <span class="tap-hint">click to open</span>
@@ -715,12 +710,16 @@ render();
     return el && el.closest(".hero") && a.effect.getComputedTiming().endTime !== Infinity && !el.closest("#petals");
   });
   const doors = document.getElementById("doors");
-  const startWatch = () => Promise.all(intro.map(a => a.finished.catch(()=>{}))).then(scrollInvite);
+  const startWatch = () => {
+    const minPause = new Promise(r => setTimeout(r, 2400));
+    const animsDone = Promise.all(intro.map(a => a.finished.catch(()=>{})));
+    Promise.all([minPause, animsDone]).then(scrollInvite);
+  };
   if (doors) {
-    doors.addEventListener("click", () => setTimeout(startWatch, 900), {once:true});
-    doors.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") setTimeout(startWatch, 900); }, {once:true});
+    doors.addEventListener("click", startWatch, {once:true});
+    doors.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") startWatch(); }, {once:true});
   } else {
-    startWatch();
+    Promise.all(intro.map(a => a.finished.catch(()=>{}))).then(scrollInvite);
   }
 })();
 </script>
