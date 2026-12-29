@@ -449,7 +449,7 @@ const EVENTS = [
     timeText: { en: "Muhurtham 10:27 AM, Meena Lagna", kn: "ಬೆಳಿಗ್ಗೆ 10:27 ಕ್ಕೆ ಮೀನ ಲಗ್ನ" },
     start: "2027-01-27T10:27:00+05:30", end: "2027-01-27T13:30:00+05:30",
     venue: { en: "Mahajan Grand Banquet, Thane, Maharashtra", kn: "ಮಹಾಜನ್ ಗ್ರ್ಯಾಂಡ್ ಬ್ಯಾಂಕ್ವೆಟ್, ಥಾಣೆ, ಮಹಾರಾಷ್ಟ್ರ" },   // TODO: add city
-    venueName: { en: "Mahajan Grand Banquet", kn: "ಮಹಾಜನ್ ಗ್ರ್ಯಾಂಡ್ ಬ್ಯಾಂಕ್ವೆಟ್" }, venueCity: { en: "", kn: "" },
+    venueName: { en: "Mahajan Grand Banquet", kn: "ಮಹಾಜನ್ ಗ್ರ್ಯಾಂಡ್ ಬ್ಯಾಂಕ್ವೆಟ್" }, venueCity: { en: "Sainath Nagar, Majiwada, Thane West", kn: "ಸಾಯಿನಾಥ್ ನಗರ, ಮಜಿವಾಡಾ, ಥಾಣೆ ವೆಸ್ಟ್" },
     mapQuery: "Mahajan Grand Banquet, Thane, Maharashtra", mapUrl: "https://maps.app.goo.gl/HPxy88LKNCTPbnQi6",              // TODO: add city for an accurate map pin
     bengaluruOnly: false
   },
@@ -462,7 +462,7 @@ const EVENTS = [
     timeText: { en: "3:00 PM onwards", kn: "ಮಧ್ಯಾಹ್ನ 3:00 ರಿಂದ" },
     start: "2027-02-12T15:00:00+05:30", end: "2027-02-12T18:30:00+05:30",
     venue: { en: "Devaprayag, Challaghatta, Bengaluru", kn: "ದೇವಪ್ರಯಾಗ್, ಚಲ್ಲಘಟ್ಟ, ಬೆಂಗಳೂರು" },
-    mapQuery: "Devaprayag, Challaghatta, Bengaluru", mapUrl: "https://maps.app.goo.gl/ciXLFHD8ngLRPu9q9",
+    mapQuery: "Devaprayag, Challaghatta, Bengaluru", mapUrl: "https://maps.app.goo.gl/yPAExFcS4bGbBceeA",
     bengaluruOnly: true
   },
   {
@@ -475,7 +475,7 @@ const EVENTS = [
     timeText: { en: "7:00 PM onwards", kn: "ಸಂಜೆ 7:00 ರಿಂದ" },
     start: "2027-02-12T19:00:00+05:30", end: "2027-02-12T22:30:00+05:30",
     venue: { en: "Devaprayag, Challaghatta, Bengaluru", kn: "ದೇವಪ್ರಯಾಗ್, ಚಲ್ಲಘಟ್ಟ, ಬೆಂಗಳೂರು" },
-    mapQuery: "Devaprayag, Challaghatta, Bengaluru", mapUrl: "https://maps.app.goo.gl/ciXLFHD8ngLRPu9q9",
+    mapQuery: "Devaprayag, Challaghatta, Bengaluru", mapUrl: "https://maps.app.goo.gl/yPAExFcS4bGbBceeA",
     bengaluruOnly: false
   }
 ];
@@ -596,7 +596,7 @@ function render(){
   const rec = events.find(e => e.id === "reception");
   const K = lang === "kn";
   const box = (ev, title, day, date, mon, label, time, vl, name, city, lagna) => {
-    const maps = ev && ev.map ? ev.map : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name + " " + city);
+    const maps = ev && ev.mapUrl ? ev.mapUrl : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name + " " + city);
     const cal = ev && ev.cal ? ev.cal : "";
     const btns = "<div class='kr-actions ui'><a class='kr-btn solid' href='" + maps + "' target='_blank' rel='noopener'>" + t.openMap + "</a>" +
       (cal ? "<a class='kr-btn' href='" + cal + "' target='_blank' rel='noopener'>" + t.addCal + "</a>" : "") + "</div>";
