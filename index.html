@@ -67,14 +67,14 @@
   .p-body h2{font-weight:600; color:#fff2d2; font-size:6.4cqw; margin:0 0 1cqw; letter-spacing:.04em}
   .p-body p{margin:0 0 3.4cqw; font-size:3.9cqw; line-height:1.55}
   .p-body .bless{font-style:italic; font-size:3.6cqw; color:#f3dca8; margin-bottom:2cqw}
-  .bl{font-size:4.6cqw; line-height:1.4; color:#fff4dc; font-style:italic}
+  .bl{font-size:2.9cqw; line-height:1.45; color:#fff8e8; font-style:italic; text-shadow:0 1px 6px rgba(30,6,6,.85), 0 0 12px rgba(46,9,9,.65)}
   .blessblock{margin-bottom:2cqw}
   .p-body>section:first-child{position:relative; margin-top:-34cqw}
   .wishes{margin:0 0 5cqw}
   .hosts{font-size:4.2cqw; line-height:1.45; letter-spacing:.03em; color:#fff4dc; font-weight:600}
   .hosts .dim{font-weight:400; font-size:3.5cqw; color:var(--gold-soft); letter-spacing:0}
   .sub2{margin:1.4cqw 0 0; font-size:3.7cqw; line-height:1.5; color:var(--gold-soft)}
-  .hosts.big{font-size:6.4cqw; line-height:1.2}
+  .hosts.big{font-size:7.6cqw; line-height:1.2}
   .and{margin:1.5cqw 0; font-size:8cqw; line-height:1; font-family:'Jost',system-ui,sans-serif; font-weight:300; letter-spacing:0; text-transform:none; color:var(--gold)}
   body.kn .and{font-size:6cqw; font-family:inherit}
   .req{margin:3.4cqw 0 1.2cqw; font-size:3.6cqw; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-soft)}
@@ -104,8 +104,14 @@
   .count span{font-size:2.6cqw; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-soft)}
   body.kn .count span{letter-spacing:0; text-transform:none}
 
+  .keyrow .kr-actions{grid-column:1/-1; display:flex; flex-wrap:wrap; justify-content:center; gap:2cqw; padding-top:3.6cqw}
+  .keyrow .kr-btn{display:inline-block; text-decoration:none; font-size:3.1cqw; padding:1.4cqw 3.2cqw; border-radius:999px; border:1px solid rgba(236,217,166,.75); color:#fff4dc; background:transparent}
+  .keyrow .kr-btn.solid{background:#f7eedb; color:var(--maroon); border-color:var(--gold); font-weight:600}
+  .keyrow .dirs{text-align:left; margin-top:3.2cqw; border-top:1px dashed rgba(236,217,166,.4); padding-top:2.4cqw}
+  .keyrow .dirs>summary{color:var(--gold-soft); text-align:center}
+  .keyrow .dir{background:rgba(253,246,230,.94); color:var(--ink)}
   .events{display:grid; gap:4cqw; margin:3cqw -2.5cqw 0; text-align:left}
-  .event{display:grid; grid-template-columns:19cqw 1fr; gap:3.4cqw; background:linear-gradient(180deg,#fdf6e6,#f6ead0); color:var(--ink); border:1px solid var(--gold); border-radius:6px; padding:4.4cqw 4.2cqw 4cqw; position:relative; box-shadow:0 6px 18px rgba(30,5,5,.35)}
+  .event{display:grid; grid-template-columns:1fr; gap:2cqw; background:linear-gradient(180deg,#fdf6e6,#f6ead0); color:var(--ink); border:1px solid var(--gold); border-radius:6px; padding:4.4cqw 4.6cqw 4cqw; position:relative; box-shadow:0 6px 18px rgba(30,5,5,.35)}
   .event::before{content:""; position:absolute; inset:4px; border:1px dotted rgba(201,154,60,.75); border-radius:3px; pointer-events:none}
   .stamp{align-self:start; text-align:center; background:var(--maroon); color:#fdeec8; border-radius:4px 4px 28px 28px; padding:2.4cqw 0 3.6cqw; border:1px solid #c99a3c; box-shadow:inset 0 0 0 2px rgba(236,217,166,.25)}
   .stamp .sw{display:block; font-size:2.8cqw; letter-spacing:.22em; text-transform:uppercase; color:#ecd9a6}
@@ -130,8 +136,11 @@
   .dirs summary::after{content:" +"; font-weight:400}
   .dirs[open] summary::after{content:" \2212"}
   body.kn .dirs summary{letter-spacing:0; text-transform:none; font-size:3.6cqw}
-  .dir{margin-top:3.6cqw; padding:3cqw; background:rgba(255,255,255,.55); border:1px solid rgba(201,154,60,.45); border-radius:5px}
-  .dh{display:flex; gap:2.6cqw; align-items:center}
+  .dir{margin-top:2.4cqw; padding:3cqw; background:rgba(255,255,255,.55); border:1px solid rgba(201,154,60,.45); border-radius:5px}
+  .dh{display:flex; gap:2.6cqw; align-items:center; cursor:pointer; list-style:none}
+  .dh::-webkit-details-marker{display:none}
+  .dh::after{content:"+"; margin-left:auto; font-size:5cqw; font-weight:400; color:var(--maroon); line-height:1; flex:none}
+  .dir[open] .dh::after{content:"\2212"}
   .di{flex:none; width:9cqw; height:9cqw; border-radius:50%; background:var(--maroon); display:flex; align-items:center; justify-content:center; font-size:4.6cqw; line-height:1}
   .dh b{display:block; font-size:3.9cqw; letter-spacing:.1em; text-transform:uppercase; color:var(--maroon)}
   body.kn .dh b{letter-spacing:0; text-transform:none; font-size:4.2cqw}
@@ -174,7 +183,7 @@
   .topnav.show{transform:translate(-50%,0); opacity:1; visibility:visible}
   .topnav a{color:#fbeac0; text-decoration:none; font-size:13px; padding:6px 12px; border-radius:999px}
   .topnav a:active,.topnav a:focus-visible{background:rgba(232,200,120,.25)}
-  #invite,#keyrow,#events{scroll-margin-top:52px}
+  #invite,#keyrow,#events,#wishes{scroll-margin-top:52px}
   .hostblock .parents{font-size:4.8cqw; font-weight:600; line-height:1.4; color:#fff4dc; margin-bottom:2cqw}
   .blessblock .bl{margin-bottom:1.5cqw}
   .hostblock .sub2+.hosts{margin-top:4cqw}
@@ -186,11 +195,12 @@
   .hostblock .sub2, .remind-note{font-family:'Cormorant Garamond','Noto Serif Kannada',serif; font-style:italic; font-size:4.2cqw}
   .hostblock .place{margin-top:0; font-size:3.8cqw}
   .hostblock .hosts.big{font-family:'Cormorant Garamond','Noto Serif Kannada',serif; letter-spacing:.02em}
-  .blessblock .req{text-transform:none; letter-spacing:.02em; font-style:italic; font-size:4.4cqw}
+  .blessblock .req{text-transform:none; letter-spacing:.02em; font-style:italic; font-size:3.4cqw}
   body.kn .hostblock .parents, body.kn .hostblock .sub2, body.kn .remind-note, body.kn .blessblock .req{font-style:normal; font-size:3.8cqw}
 
   /* ---- Entry Doors ---- */
   body.doors-locked{overflow:hidden}
+  body.doors-locked .page *, body.doors-locked .page *::before, body.doors-locked .page *::after{animation-play-state:paused !important}
   .doors{position:fixed; inset:0; z-index:100; display:flex; align-items:flex-end; justify-content:center; cursor:pointer; background:#2e0909; overflow:hidden; transition:opacity .9s ease .15s, transform 1s cubic-bezier(.4,0,.2,1), visibility .9s ease .15s}
   .doors::before{content:""; position:absolute; top:0; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:520px; background:url('assets/doors_bg.jpg') center/cover no-repeat; transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
   .doors::after{content:""; position:absolute; top:0; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:520px; background:linear-gradient(to top, rgba(46,9,9,.85) 0%, rgba(46,9,9,.45) 26%, rgba(46,9,9,0) 52%); pointer-events:none}
@@ -202,6 +212,35 @@
   .door-cta .tap-hint{display:block; margin-top:10px; font-family:'Jost',system-ui,sans-serif; font-size:12px; font-weight:400; letter-spacing:.34em; text-transform:lowercase; color:var(--gold-soft); text-shadow:0 1px 10px rgba(30,6,6,.6); animation:doorPulse 2.4s ease-in-out infinite}
   @keyframes welcomeFade{0%{opacity:0; transform:translateY(12px)}100%{opacity:1; transform:none}}
   @keyframes doorPulse{0%,100%{opacity:.6}50%{opacity:1}}
+
+  /* ---- Cursor Flower & Heart Trail ---- */
+  .trail{position:fixed; left:0; top:0; pointer-events:none; z-index:120; font-size:16px; line-height:1; transform:translate(-50%,-50%); animation:trailFloat 1.15s ease-out forwards; will-change:transform,opacity}
+  @keyframes trailFloat{0%{opacity:.95; transform:translate(-50%,-50%) scale(.75) rotate(0deg)}100%{opacity:0; transform:translate(calc(-50% + var(--tx, 0px)), calc(-50% - 42px)) scale(1.15) rotate(var(--tr, 24deg))}}
+  @media (prefers-reduced-motion:reduce){.trail{display:none}}
+
+  /* ---- South Indian Toran Wishes Section ---- */
+  .toran-card{margin:3cqw -2.5cqw 0; background:rgba(40,8,8,.42); border:1px solid rgba(236,217,166,.45); border-radius:8px; overflow:hidden; box-shadow:0 6px 18px rgba(20,4,4,.3)}
+  .toran-svg{display:block; width:100%; height:auto; background:linear-gradient(180deg, rgba(60,12,14,.85), rgba(40,8,8,.2))}
+  .toran-sub{margin:0 4cqw 2cqw; padding-top:3.5cqw; font-family:'Cormorant Garamond','Noto Serif Kannada',serif; font-style:italic; font-size:3.8cqw; color:var(--gold-soft)}
+  .wish-tags{display:flex; flex-wrap:nowrap; align-items:flex-start; gap:3.6cqw; padding:44px 4cqw 5cqw; overflow-x:auto; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='54' viewBox='0 0 160 54'%3E%3Cpath d='M0 8 Q40 16 80 8 Q120 16 160 8' fill='none' stroke='%23c99a3c' stroke-width='2'/%3E%3Cg fill='%234c7c3e' stroke='%232f5425' stroke-width='.8'%3E%3Cpath d='M20 10 C11 23 13 37 20 43 C27 37 29 23 20 10Z'/%3E%3Cpath d='M60 12 C51 25 53 39 60 45 C67 39 69 25 60 12Z'/%3E%3Cpath d='M100 10 C91 23 93 37 100 43 C107 37 109 23 100 10Z'/%3E%3Cpath d='M140 12 C131 25 133 39 140 45 C147 39 149 25 140 12Z'/%3E%3C/g%3E%3Cg stroke='%23c99a3c' stroke-width='1'%3E%3Cline x1='40' y1='13' x2='40' y2='36'/%3E%3Cline x1='120' y1='13' x2='120' y2='36'/%3E%3C/g%3E%3Cg fill='%23c3303a' stroke='%23ffd9a0' stroke-width='.7'%3E%3Cpath d='M40 43 C32 37 32 30 37 30 C39 30 40 32 40 33 C40 32 41 30 43 30 C48 30 48 37 40 43Z'/%3E%3Cpath d='M120 43 C112 37 112 30 117 30 C119 30 120 32 120 33 C120 32 121 30 123 30 C128 30 128 37 120 43Z'/%3E%3C/g%3E%3Cg fill='%23f3a634' stroke='%23b96f16' stroke-width='.6'%3E%3Ccircle cx='40' cy='13' r='4.6'/%3E%3Ccircle cx='80' cy='9' r='4.6'/%3E%3Ccircle cx='120' cy='13' r='4.6'/%3E%3Ccircle cx='0' cy='9' r='4.6'/%3E%3Ccircle cx='160' cy='9' r='4.6'/%3E%3C/g%3E%3Cg fill='%23fbf5e6' stroke='%23cdbb8a' stroke-width='.5'%3E%3Ccircle cx='20' cy='10' r='2.8'/%3E%3Ccircle cx='100' cy='10' r='2.8'/%3E%3C/g%3E%3C/svg%3E") left top/160px 54px repeat-x local, linear-gradient(180deg, rgba(60,12,14,.72), rgba(40,8,8,.18))}
+  .wish-tags::-webkit-scrollbar{height:5px}
+  .wish-tags::-webkit-scrollbar-thumb{background:rgba(201,154,60,.65); border-radius:999px}
+  .wish-tag{position:relative; flex:0 0 46%; min-width:142px; scroll-snap-align:start; background:linear-gradient(180deg,#fdf6e6,#f5e6c5); color:var(--ink); border:1px solid var(--gold); border-radius:8px 8px 20px 20px; padding:4.6cqw 3cqw 3.2cqw; margin-top:20px; box-shadow:0 6px 14px rgba(20,4,4,.32); text-align:center; animation:tagSway 4.2s ease-in-out infinite alternate; transform-origin:top center}
+  .wish-tag:nth-child(even){margin-top:34px; animation-delay:-2.1s}
+  .wish-tag::before{content:""; position:absolute; top:-48px; left:50%; transform:translateX(-50%); width:1.5px; height:48px; background:linear-gradient(180deg,#e9c874,#c99a3c)}
+  .wish-tag::after{content:"\2665"; position:absolute; top:-9px; left:50%; transform:translateX(-50%); font-size:15px; color:#a3202a; line-height:1; text-shadow:0 1px 2px rgba(255,248,232,.9)}
+  .wish-tag .wt-msg{font-family:'Cormorant Garamond','Noto Serif Kannada',serif; font-style:italic; font-size:3.7cqw; line-height:1.35; color:#3a1c14; overflow-wrap:anywhere}
+  .wish-tag .wt-by{display:block; margin-top:1.4cqw; font-size:2.9cqw; font-weight:600; color:var(--maroon); letter-spacing:.03em}
+  @keyframes tagSway{0%{transform:rotate(-1.2deg)}100%{transform:rotate(1.2deg)}}
+  .wish-form{display:grid; gap:2.2cqw; padding:3cqw 4cqw 4.5cqw; border-top:1px dashed rgba(236,217,166,.35)}
+  .wish-form input,.wish-form textarea{width:100%; font:inherit; font-size:14px; padding:9px 12px; border-radius:8px; border:1px solid rgba(201,154,60,.7); background:#fdf6e6; color:#3a1c14; outline:none}
+  .wish-form textarea{resize:none; min-height:58px}
+  .wish-form button{justify-self:center; padding:10px 24px; border-radius:999px; background:#f7eedb; color:var(--maroon); border:1px solid var(--gold); font:inherit; font-weight:600; font-size:14px; cursor:pointer; box-shadow:0 2px 10px rgba(0,0,0,.22)}
+  .wish-form button:hover{background:#fff6e2}
+  .wish-gen{justify-self:center; padding:6px 14px; border-radius:999px; border:1px solid rgba(236,217,166,.6); background:rgba(253,246,230,.12); color:var(--gold-soft); font:inherit; font-size:12.5px; cursor:pointer; transition:background .2s}
+  .wish-gen:hover{background:rgba(253,246,230,.24); color:#fff8e8}
+  .wish-err{margin:0; font-size:12px; color:#ffd1a8; min-height:1em}
+  .wish-note{margin:0; font-size:2.8cqw; color:var(--gold-soft); opacity:.85}
 </style>
 </head>
 <body class="doors-locked">
@@ -253,7 +292,7 @@
 </div>
 
 <button type="button" class="song ui" id="song" aria-label="Play music" title="Play music">&#9834;</button>
-<audio id="bgm" src="assets/flute.mp3" loop autoplay preload="auto"></audio>
+<audio id="bgm" src="assets/flute.mp3" loop preload="none"></audio>
 
 <div class="doors" id="doors" role="button" tabindex="0" aria-label="Open invitation">
   <div class="door-cta">
@@ -265,7 +304,7 @@
   <a href="#top" data-en="Home" data-kn="ಮುಖಪುಟ"></a>
   <a href="#invite" data-en="Invite" data-kn="ಆಮಂತ್ರಣ"></a>
   <a href="#keyrow" data-en="Dates" data-kn="ದಿನಾಂಕ"></a>
-  <a href="#events" data-en="Venues" data-kn="ಸ್ಥಳ"></a>
+  <a href="#wishes" data-en="Wishes" data-kn="ಹಾರೈಕೆ"></a>
 </nav>
 <main class="page" id="top">
 <header class="hero">
@@ -291,11 +330,7 @@
       <a class="remind ui" href="assets/reminder.ics" data-i18n="remind"></a>
       <p class="remind-note ui" data-i18n="remindNote"></p>
     </section>
-    <section class="reveal" id="events">
-      <div class="orn" aria-hidden="true"><svg width="40" height="24" viewBox="0 0 40 24"><use href="#lotus" width="40" height="24"/></svg></div>
-      <h2 data-i18n="eventsTitle"></h2>
-      <div class="events" id="eventList"></div>
-    </section>
+    <section class="reveal" id="events" hidden><div id="eventList"></div></section>
     <section class="reveal"><div class="orn" aria-hidden="true"><svg width="40" height="24" viewBox="0 0 40 24"><use href="#lotus" width="40" height="24"/></svg></div>
     <div class="close">
       <div class="wishes" data-i18n-html="wishes"></div>
@@ -305,6 +340,22 @@
       <div class="countlabel ui" id="countLabel"></div>
       <div class="count ui" id="count" aria-live="off"></div>
     </div>
+    </section>
+    <section class="reveal" id="wishes">
+      <div class="orn" aria-hidden="true"><svg width="40" height="24" viewBox="0 0 40 24"><use href="#lotus" width="40" height="24"/></svg></div>
+      <h2 id="wishHeading">Wishes for the Couple</h2>
+      <div class="toran-card">
+        <p class="toran-sub" id="wishSub">Leave a blessing to hang on our wedding toran</p>
+        <div class="wish-tags" id="wishTags"></div>
+        <form class="wish-form ui" id="wishForm">
+          <input type="text" id="wishName" placeholder="Your name" maxlength="40" required>
+          <textarea id="wishMsg" placeholder="Write your wishes for Niharika &amp; Abhijith..." maxlength="140" required></textarea>
+          <button type="button" class="wish-gen" id="wishGen">&#10024; Generate a wish</button>
+          <p class="wish-err" id="wishErr" aria-live="polite"></p>
+          <button type="submit" id="wishBtn">Hang your wish &#9829;</button>
+          <p class="wish-note" id="wishNote">Shared with everyone on our wedding toran</p>
+        </form>
+      </div>
     </section>
   </div>
   <div class="p-bot">
@@ -392,7 +443,7 @@ const EVENTS = [
     id: "wedding",
     stamp: { d: "27", m: { en: "JAN", kn: "ಜನ" }, w: { en: "Wed", kn: "ಬುಧ" } },
     tag: { en: "Where two families become one", kn: "ಎರಡು ಕುಟುಂಬಗಳ ಶುಭ ಮಿಲನ" },
-    dirs: {"en": [{"i": "🚆", "h": "Train", "c": "Thane station, Central line", "r": ["Thane station (west exit)", "Auto or cab · about 3 km · 10 to 15 min", "Venue, Sainath Nagar, Majiwada"], "p": []}, {"i": "🚗", "h": "By road", "c": "Eastern Express Highway", "r": ["Eastern Express Highway", "Exit towards Majiwada", "Venue"], "p": ["Ghodbunder Road also meets the Highway near Majiwada", "Share the Maps pin with your driver for the last turns"]}, {"i": "✈️", "h": "From the airport", "c": "Mumbai airport, about 25 km", "r": [], "p": ["After arrival, book Uber or Ola (follow the app-cab pickup signs), or take a “kaali peeli” (black-and-yellow taxi); prepaid counters are inside arrivals. Skip touts.", "Say to your driver: “Thane West, Majiwada, Sainath Nagar. Mahajan Grand Banquet.”", "In Hindi: “Bhaiya, Thane West mein Majiwada jaana hai. Sainath Nagar, Mahajan Grand Banquet.”", "1. Ask for the Eastern Express Highway, exit at Majiwada (about 1 hour, longer in traffic)", "2. Near Majiwada, show him the Maps pin (Open in Maps) for the last turns"]}], "kn": [{"i": "🚆", "h": "ರೈಲು", "c": "ಥಾಣೆ ನಿಲ್ದಾಣ, ಸೆಂಟ್ರಲ್ ಲೈನ್", "r": ["ಥಾಣೆ ನಿಲ್ದಾಣ (ವೆಸ್ಟ್ ಎಕ್ಸಿಟ್)", "ಆಟೋ/ಕ್ಯಾಬ್ · ಸುಮಾರು 3 ಕಿ.ಮೀ. · 10 ರಿಂದ 15 ನಿಮಿಷ", "ಸಭಾಂಗಣ, ಸಾಯಿನಾಥ್ ನಗರ, ಮಜಿವಾಡಾ"], "p": []}, {"i": "🚗", "h": "ರಸ್ತೆ ಮಾರ್ಗ", "c": "ಈಸ್ಟರ್ನ್ ಎಕ್ಸ್‌ಪ್ರೆಸ್ ಹೈವೇ", "r": ["ಈಸ್ಟರ್ನ್ ಎಕ್ಸ್‌ಪ್ರೆಸ್ ಹೈವೇ", "ಮಜಿವಾಡಾ ಕಡೆಗೆ ನಿರ್ಗಮನ", "ಸಭಾಂಗಣ"], "p": ["ಘೋಡ್‌ಬಂದರ್ ರಸ್ತೆಯೂ ಮಜಿವಾಡಾ ಬಳಿ ಹೈವೇಯನ್ನು ಸೇರುತ್ತದೆ", "ಕೊನೆಯ ತಿರುವುಗಳಿಗೆ ನಕ್ಷೆಯ ಪಿನ್ ಬಳಸಿ"]}, {"i": "✈️", "h": "ವಿಮಾನ ನಿಲ್ದಾಣದಿಂದ", "c": "ಮುಂಬೈ ವಿಮಾನ ನಿಲ್ದಾಣ, ಸುಮಾರು 25 ಕಿ.ಮೀ.", "r": [], "p": ["ವಿಮಾನದಿಂದ ಇಳಿದ ನಂತರ ಉಬರ್/ಓಲಾ ಬುಕ್ ಮಾಡಿ (ಆ್ಯಪ್ ಕ್ಯಾಬ್ ಪಿಕಪ್ ಫಲಕಗಳನ್ನು ಅನುಸರಿಸಿ), ಅಥವಾ “ಕಾಲಿ ಪೀಲಿ” (ಕಪ್ಪು-ಹಳದಿ ಟ್ಯಾಕ್ಸಿ) ಹಿಡಿಯಿರಿ; ಪ್ರಿಪೇಯ್ಡ್ ಕೌಂಟರ್‌ಗಳು ಆಗಮನ ವಿಭಾಗದೊಳಗಿವೆ. ದಲ್ಲಾಳಿಗಳಿಂದ ದೂರವಿರಿ.", "ಚಾಲಕರಿಗೆ ಹಿಂದಿಯಲ್ಲಿ ಹೇಳಿ: “ಭೈಯ್ಯಾ, ಥಾಣೆ ವೆಸ್ಟ್ ಮೇ ಮಜಿವಾಡಾ ಜಾನಾ ಹೈ. ಸಾಯಿನಾಥ್ ನಗರ್, ಮಹಾಜನ್ ಗ್ರ್ಯಾಂಡ್ ಬ್ಯಾಂಕ್ವೆಟ್.”", "1. ಈಸ್ಟರ್ನ್ ಎಕ್ಸ್‌ಪ್ರೆಸ್ ಹೈವೇಯಲ್ಲಿ ಹೋಗಿ ಮಜಿವಾಡಾದಲ್ಲಿ ನಿರ್ಗಮಿಸಲು ಹೇಳಿ (ಸುಮಾರು 1 ಗಂಟೆ; ಟ್ರಾಫಿಕ್ ಇದ್ದರೆ ಹೆಚ್ಚು)", "2. ಮಜಿವಾಡಾ ಹತ್ತಿರ, ಕೊನೆಯ ತಿರುವುಗಳಿಗೆ ನಕ್ಷೆಯ ಪಿನ್ ತೋರಿಸಿ"]}]},
+    dirs: {"en": [{"i": "🚆", "h": "Train", "c": "Thane station, Central line", "r": ["Thane station (west exit)", "Auto or cab · about 3 km · 10 to 15 min", "Venue, Sainath Nagar, Majiwada"], "p": []}, {"i": "🚗", "h": "By road", "c": "Eastern Express Highway", "r": ["Eastern Express Highway", "Exit towards Majiwada", "Venue"], "p": ["Ghodbunder Road also meets the Highway near Majiwada", "Share the Maps pin with your driver for the last turns"]}, {"i": "✈️", "h": "From the airport", "c": "Mumbai airport, about 25 km", "r": [], "p": ["Book Uber/Ola from the app-cab pickup zone, or a prepaid taxi inside arrivals.", "Destination: “Thane West, Majiwada, Sainath Nagar — Mahajan Grand Banquet.”", "Hindi: “Bhaiya, Thane West mein Majiwada jaana hai. Sainath Nagar, Mahajan Grand Banquet.”", "Route: Eastern Express Highway → exit at Majiwada (~1 hr, longer in traffic). Use the Maps pin for the last turns."]}], "kn": [{"i": "🚆", "h": "ರೈಲು", "c": "ಥಾಣೆ ನಿಲ್ದಾಣ, ಸೆಂಟ್ರಲ್ ಲೈನ್", "r": ["ಥಾಣೆ ನಿಲ್ದಾಣ (ವೆಸ್ಟ್ ಎಕ್ಸಿಟ್)", "ಆಟೋ/ಕ್ಯಾಬ್ · ಸುಮಾರು 3 ಕಿ.ಮೀ. · 10 ರಿಂದ 15 ನಿಮಿಷ", "ಸಭಾಂಗಣ, ಸಾಯಿನಾಥ್ ನಗರ, ಮಜಿವಾಡಾ"], "p": []}, {"i": "🚗", "h": "ರಸ್ತೆ ಮಾರ್ಗ", "c": "ಈಸ್ಟರ್ನ್ ಎಕ್ಸ್‌ಪ್ರೆಸ್ ಹೈವೇ", "r": ["ಈಸ್ಟರ್ನ್ ಎಕ್ಸ್‌ಪ್ರೆಸ್ ಹೈವೇ", "ಮಜಿವಾಡಾ ಕಡೆಗೆ ನಿರ್ಗಮನ", "ಸಭಾಂಗಣ"], "p": ["ಘೋಡ್‌ಬಂದರ್ ರಸ್ತೆಯೂ ಮಜಿವಾಡಾ ಬಳಿ ಹೈವೇಯನ್ನು ಸೇರುತ್ತದೆ", "ಕೊನೆಯ ತಿರುವುಗಳಿಗೆ ನಕ್ಷೆಯ ಪಿನ್ ಬಳಸಿ"]}, {"i": "✈️", "h": "ವಿಮಾನ ನಿಲ್ದಾಣದಿಂದ", "c": "ಮುಂಬೈ ವಿಮಾನ ನಿಲ್ದಾಣ, ಸುಮಾರು 25 ಕಿ.ಮೀ.", "r": [], "p": ["ಉಬರ್/ಓಲಾ (ಆ್ಯಪ್ ಕ್ಯಾಬ್ ಪಿಕಪ್) ಅಥವಾ ಆಗಮನ ವಿಭಾಗದೊಳಗಿನ ಪ್ರಿಪೇಯ್ಡ್ ಟ್ಯಾಕ್ಸಿ ಬಳಸಿ.", "ಸ್ಥಳ: “ಥಾಣೆ ವೆಸ್ಟ್, ಮಜಿವಾಡಾ, ಸಾಯಿನಾಥ್ ನಗರ — ಮಹಾಜನ್ ಗ್ರ್ಯಾಂಡ್ ಬ್ಯಾಂಕ್ವೆಟ್.”", "ಹಿಂದಿಯಲ್ಲಿ: “ಭೈಯ್ಯಾ, ಥಾಣೆ ವೆಸ್ಟ್ ಮೇ ಮಜಿವಾಡಾ ಜಾನಾ ಹೈ. ಸಾಯಿನಾಥ್ ನಗರ್, ಮಹಾಜನ್ ಗ್ರ್ಯಾಂಡ್ ಬ್ಯಾಂಕ್ವೆಟ್.”", "ಮಾರ್ಗ: ಈಸ್ಟರ್ನ್ ಎಕ್ಸ್‌ಪ್ರೆಸ್ ಹೈವೇ → ಮಜಿವಾಡಾದಲ್ಲಿ ನಿರ್ಗಮನ (~1 ಗಂಟೆ; ಟ್ರಾಫಿಕ್ ಇದ್ದರೆ ಹೆಚ್ಚು). ಕೊನೆಯ ತಿರುವುಗಳಿಗೆ ನಕ್ಷೆಯ ಪಿನ್ ಬಳಸಿ."]}]},
     title: { en: "Wedding Ceremony", kn: "ವಿವಾಹ ಮಹೋತ್ಸವ" },
     date: { en: "Wednesday, 27 January 2027", kn: "ಬುಧವಾರ, 27 ಜನವರಿ 2027" },
     timeText: { en: "Muhurtham 10:27 AM, Meena Lagna", kn: "ಬೆಳಿಗ್ಗೆ 10:27 ಕ್ಕೆ ಮೀನ ಲಗ್ನ" },
@@ -418,7 +469,7 @@ const EVENTS = [
     id: "reception",
     stamp: { d: "12", m: { en: "FEB", kn: "ಫೆಬ್ರ" }, w: { en: "Fri", kn: "ಶುಕ್ರ" } },
     tag: { en: "An evening of love & celebration", kn: "ಸಂಭ್ರಮದ ಸಂಜೆಯಲ್ಲಿ ಪಾಲ್ಗೊಳ್ಳಿ" },
-    dirs: {"en": [{"i": "🚇","h": "Namma Metro","c": "Purple Line to Challaghatta (last stop)","r": ["MG Road","Metro · about 50 min · fare about ₹90","Challaghatta station","Auto or cab · about 2 km · 10 min","Venue, Kambipura"],"p": ["From Majestic: direct, no change","Last train from Challaghatta is around 11 PM; check the Namma Metro app"]},{"i": "🚗","h": "Driving, auto & cab","c": "Mysuru Road (NH 275), westbound","map": 1,"r": [],"p": ["1. Follow Mysuru Road (NH 275) past Challaghatta metro","2. Turn beside RR Hospital &amp; Medical College","3. Turn right onto Good Earth Malhar Avenue; the venue is at the end","Via NICE Road: exit at Kumbalgodu, return towards Challaghatta and take the same turn (toll applies)","Auto or cab: Uber, Ola, Namma Yatri. Book your ride home before 10 PM"]}],"kn": [{"i": "🚇","h": "ನಮ್ಮ ಮೆಟ್ರೋ","c": "ನೇರಳೆ ಮಾರ್ಗ, ಚಲ್ಲಘಟ್ಟ (ಕೊನೆಯ ನಿಲ್ದಾಣ)","r": ["ಎಂ.ಜಿ. ರಸ್ತೆ","ಮೆಟ್ರೋ · ಸುಮಾರು 50 ನಿಮಿಷ · ದರ ಸುಮಾರು ₹90","ಚಲ್ಲಘಟ್ಟ ನಿಲ್ದಾಣ","ಆಟೋ/ಕ್ಯಾಬ್ · ಸುಮಾರು 2 ಕಿ.ಮೀ. · 10 ನಿಮಿಷ","ಸಭಾಂಗಣ, ಕಂಬೀಪುರ"],"p": ["ಮೆಜೆಸ್ಟಿಕ್‌ನಿಂದ ನೇರ ರೈಲು, ಬದಲಿಸಬೇಕಿಲ್ಲ","ಚಲ್ಲಘಟ್ಟದಿಂದ ಕೊನೆಯ ರೈಲು ಸುಮಾರು ರಾತ್ರಿ 11ಕ್ಕೆ; ನಮ್ಮ ಮೆಟ್ರೋ ಆ್ಯಪ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ"]},{"i": "🚗","h": "ಕಾರು, ಆಟೋ ಮತ್ತು ಕ್ಯಾಬ್","c": "ಮೈಸೂರು ರಸ್ತೆ (NH 275), ಪಶ್ಚಿಮಕ್ಕೆ","map": 1,"r": [],"p": ["1. ಮೈಸೂರು ರಸ್ತೆ (NH 275) ಯಲ್ಲಿ ಚಲ್ಲಘಟ್ಟ ಮೆಟ್ರೋ ದಾಟಿ ಸಾಗಿ","2. ಆರ್.ಆರ್. ಆಸ್ಪತ್ರೆ ಮತ್ತು ಮೆಡಿಕಲ್ ಕಾಲೇಜಿನ ಪಕ್ಕದ ರಸ್ತೆಯಲ್ಲಿ ತಿರುಗಿ","3. ಬಲಕ್ಕೆ ತಿರುಗಿ ಗುಡ್ ಅರ್ತ್ ಮಲ್ಹಾರ್ ಅವೆನ್ಯೂ ಹಿಡಿಯಿರಿ; ಸಭಾಂಗಣ ಕೊನೆಯಲ್ಲಿದೆ","ನೈಸ್ ರಸ್ತೆ: ಕುಂಬಳಗೋಡಿನಲ್ಲಿ ಇಳಿದು ಚಲ್ಲಘಟ್ಟದ ಕಡೆ ಬಂದು ಅದೇ ತಿರುವು (ಟೋಲ್)","ಆಟೋ/ಕ್ಯಾಬ್: ಉಬರ್, ಓಲಾ, ನಮ್ಮ ಯಾತ್ರಿ. ರಾತ್ರಿ 10ರ ಮೊದಲೇ ಹಿಂತಿರುಗುವ ವಾಹನ ಬುಕ್ ಮಾಡಿ"]}]},
+    dirs: {"en": [{"i": "🚇","h": "Namma Metro","c": "Purple Line to Challaghatta (last stop)","r": ["MG Road","Metro · about 50 min · fare about ₹90","Challaghatta station","Auto or cab · about 2 km · 10 min","Venue, Kambipura"],"p": ["From Majestic: direct, no change","Last train from Challaghatta is around 11 PM; check the Namma Metro app"]},{"i": "🚗","h": "Driving, auto & cab","c": "Mysuru Road (NH 275), westbound","map": 1,"r": [],"p": ["1. Follow Mysuru Road (NH 275) past Challaghatta metro","2. Turn beside RR Hospital & Medical College","3. Turn right onto Good Earth Malhar Avenue; the venue is at the end","Via NICE Road: exit at Kumbalgodu, return towards Challaghatta and take the same turn (toll applies)","Auto or cab: Uber, Ola, Namma Yatri. Book your ride home before 10 PM"]}],"kn": [{"i": "🚇","h": "ನಮ್ಮ ಮೆಟ್ರೋ","c": "ನೇರಳೆ ಮಾರ್ಗ, ಚಲ್ಲಘಟ್ಟ (ಕೊನೆಯ ನಿಲ್ದಾಣ)","r": ["ಎಂ.ಜಿ. ರಸ್ತೆ","ಮೆಟ್ರೋ · ಸುಮಾರು 50 ನಿಮಿಷ · ದರ ಸುಮಾರು ₹90","ಚಲ್ಲಘಟ್ಟ ನಿಲ್ದಾಣ","ಆಟೋ/ಕ್ಯಾಬ್ · ಸುಮಾರು 2 ಕಿ.ಮೀ. · 10 ನಿಮಿಷ","ಸಭಾಂಗಣ, ಕಂಬೀಪುರ"],"p": ["ಮೆಜೆಸ್ಟಿಕ್‌ನಿಂದ ನೇರ ರೈಲು, ಬದಲಿಸಬೇಕಿಲ್ಲ","ಚಲ್ಲಘಟ್ಟದಿಂದ ಕೊನೆಯ ರೈಲು ಸುಮಾರು ರಾತ್ರಿ 11ಕ್ಕೆ; ನಮ್ಮ ಮೆಟ್ರೋ ಆ್ಯಪ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ"]},{"i": "🚗","h": "ಕಾರು, ಆಟೋ ಮತ್ತು ಕ್ಯಾಬ್","c": "ಮೈಸೂರು ರಸ್ತೆ (NH 275), ಪಶ್ಚಿಮಕ್ಕೆ","map": 1,"r": [],"p": ["1. ಮೈಸೂರು ರಸ್ತೆ (NH 275) ಯಲ್ಲಿ ಚಲ್ಲಘಟ್ಟ ಮೆಟ್ರೋ ದಾಟಿ ಸಾಗಿ","2. ಆರ್.ಆರ್. ಆಸ್ಪತ್ರೆ ಮತ್ತು ಮೆಡಿಕಲ್ ಕಾಲೇಜಿನ ಪಕ್ಕದ ರಸ್ತೆಯಲ್ಲಿ ತಿರುಗಿ","3. ಬಲಕ್ಕೆ ತಿರುಗಿ ಗುಡ್ ಅರ್ತ್ ಮಲ್ಹಾರ್ ಅವೆನ್ಯೂ ಹಿಡಿಯಿರಿ; ಸಭಾಂಗಣ ಕೊನೆಯಲ್ಲಿದೆ","ನೈಸ್ ರಸ್ತೆ: ಕುಂಬಳಗೋಡಿನಲ್ಲಿ ಇಳಿದು ಚಲ್ಲಘಟ್ಟದ ಕಡೆ ಬಂದು ಅದೇ ತಿರುವು (ಟೋಲ್)","ಆಟೋ/ಕ್ಯಾಬ್: ಉಬರ್, ಓಲಾ, ನಮ್ಮ ಯಾತ್ರಿ. ರಾತ್ರಿ 10ರ ಮೊದಲೇ ಹಿಂತಿರುಗುವ ವಾಹನ ಬುಕ್ ಮಾಡಿ"]}]},
     title: { en: "Reception", kn: "ಆರತಕ್ಷತೆ" },
     date: { en: "Friday, 12 February 2027", kn: "ಶುಕ್ರವಾರ, 12 ಫೆಬ್ರವರಿ 2027" },
     timeText: { en: "7:00 PM onwards", kn: "ಸಂಜೆ 7:00 ರಿಂದ" },
@@ -512,17 +563,11 @@ function render(){
     }
     const esc = x => String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;");
     card.innerHTML =
-      "<div class='stamp'><span class='sw ui'></span><span class='sd'></span><span class='sm ui'></span></div>" +
       "<div class='ebody'><h3></h3><p class='etag'></p>" +
-      "<div class='row'><i class='ic' aria-hidden='true'>&#9719;</i><span class='etime'></span></div>" +
       "<div class='row'><i class='ic' aria-hidden='true'>&#9906;</i><span class='eplace'></span></div>" +
       "<div class='actions ui'></div></div>";
-    card.querySelector(".sw").textContent = e.stamp.w[lang];
-    card.querySelector(".sd").textContent = e.stamp.d;
-    card.querySelector(".sm").textContent = e.stamp.m[lang];
     card.querySelector("h3").textContent = e.title[lang];
     card.querySelector(".etag").textContent = e.tag[lang];
-    card.querySelector(".etime").textContent = time;
     card.querySelector(".eplace").textContent = e.venue[lang];
     const actions = card.querySelector(".actions");
     const a1 = document.createElement("a");
@@ -537,23 +582,35 @@ function render(){
       const d = document.createElement("details");
       d.className = "dirs";
       d.innerHTML = "<summary class='ui'>" + t.reach + "</summary>" + e.dirs[lang].map(x =>
-        "<div class='dir'><div class='dh'><span class='di'>" + x.i + "</span><div><b class='ui'>" + esc(x.h) + "</b><span class='dc'>" + esc(x.c) + "</span></div></div>" +
+        "<details class='dir'><summary class='dh'><span class='di'>" + x.i + "</span><div><b class='ui'>" + esc(x.h) + "</b><span class='dc'>" + esc(x.c) + "</span></div></summary>" +
         (x.map ? routeMap(t.mapL) : "") +
         (x.r.length ? "<ol class='route'>" + x.r.map((st, k) => "<li class='" + (st.indexOf(" · ") > -1 ? "leg" : "stop") + "'>" + esc(st) + "</li>").join("") + "</ol>" : "") +
-        (x.p.length ? "<ul class='pts'>" + x.p.map(p => "<li>" + esc(p) + "</li>").join("") + "</ul>" : "") + "</div>").join("");
+        (x.p.length ? "<ul class='pts'>" + x.p.map(p => "<li>" + esc(p) + "</li>").join("") + "</ul>" : "") + "</details>").join("");
       card.appendChild(d);
     }
     list.appendChild(card);
   });
+  const esc = x => String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;");
   const kr = document.getElementById("keyrow");
   const wed = events.find(e => e.id === "wedding");
+  const rec = events.find(e => e.id === "reception");
   const K = lang === "kn";
-  const box = (title, day, date, mon, label, time, vl, name, city, lagna) =>
-    "<div class='keyrow'><div class='kr-title'>" + title + "</div><div class='kr-date'><small class='ui'>" + day + "</small><span class='big'>" + date + "</span><small class='ui'>" + mon + "</small></div>" +
-    "<div class='kr-muh'><small class='ui'>" + label + "</small><span class='time'>" + time + "</span>" + (lagna ? "<span class='sm'>" + lagna + "</span>" : "") + "</div>" +
-    "<div class='kr-venue'><small class='ui'>" + vl + "</small><span class='vname'>" + name + "</span><span class='sm'>" + city + "</span></div></div>";
-  kr.innerHTML = wed ? box(K ? "ವಿವಾಹ" : "Wedding", t.wedDay, "27", t.wedMon, t.muhLabel, t.wedAt, t.venueLabel, wed.venueName[lang], wed.venueCity[lang], K ? "ಮೀನ ಲಗ್ನ" : "Meena Lagna") +
-    box(K ? "ಆರತಕ್ಷತೆ" : "Reception", K ? "ಶುಕ್ರವಾರ" : "Friday", "12", K ? "ಫೆಬ್ರವರಿ 2027" : "FEB 2027", K ? "ಸಮಯ" : "Time", K ? "ಸಂಜೆ 7:00" : "7:00 PM", t.venueLabel,
+  const box = (ev, title, day, date, mon, label, time, vl, name, city, lagna) => {
+    const maps = ev && ev.map ? ev.map : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name + " " + city);
+    const cal = ev && ev.cal ? ev.cal : "";
+    const btns = "<div class='kr-actions ui'><a class='kr-btn solid' href='" + maps + "' target='_blank' rel='noopener'>" + t.openMap + "</a>" +
+      (cal ? "<a class='kr-btn' href='" + cal + "' target='_blank' rel='noopener'>" + t.addCal + "</a>" : "") + "</div>";
+    const dirsHtml = ev && ev.dirs ? "<details class='dirs'><summary class='ui'>" + t.reach + "</summary>" + ev.dirs[lang].map(x =>
+      "<details class='dir'><summary class='dh'><span class='di'>" + x.i + "</span><div><b class='ui'>" + esc(x.h) + "</b><span class='dc'>" + esc(x.c) + "</span></div></summary>" +
+      (x.map ? routeMap(t.mapL) : "") +
+      (x.r.length ? "<ol class='route'>" + x.r.map(st => "<li class='" + (st.indexOf(" · ") > -1 ? "leg" : "stop") + "'>" + esc(st) + "</li>").join("") + "</ol>" : "") +
+      (x.p.length ? "<ul class='pts'>" + x.p.map(p => "<li>" + esc(p) + "</li>").join("") + "</ul>" : "") + "</details>").join("") + "</details>" : "";
+    return "<div class='keyrow'><div class='kr-title'>" + title + "</div><div class='kr-date'><small class='ui'>" + day + "</small><span class='big'>" + date + "</span><small class='ui'>" + mon + "</small></div>" +
+      "<div class='kr-muh'><small class='ui'>" + label + "</small><span class='time'>" + time + "</span>" + (lagna ? "<span class='sm'>" + lagna + "</span>" : "") + "</div>" +
+      "<div class='kr-venue'><small class='ui'>" + vl + "</small><span class='vname'>" + name + "</span><span class='sm'>" + city + "</span>" + btns + dirsHtml + "</div></div>";
+  };
+  kr.innerHTML = wed ? box(wed, K ? "ವಿವಾಹ" : "Wedding", t.wedDay, "27", t.wedMon, t.muhLabel, t.wedAt, t.venueLabel, wed.venueName[lang], wed.venueCity[lang], K ? "ಮೀನ ಲಗ್ನ" : "Meena Lagna") +
+    box(rec, K ? "ಆರತಕ್ಷತೆ" : "Reception", K ? "ಶುಕ್ರವಾರ" : "Friday", "12", K ? "ಫೆಬ್ರವರಿ 2027" : "FEB 2027", K ? "ಸಮಯ" : "Time", K ? "ಸಂಜೆ 7:00" : "7:00 PM", t.venueLabel,
       K ? "ದೇವಪ್ರಯಾಗ್" : "Devaprayag", K ? "ಚಲ್ಲಘಟ್ಟ, ಬೆಂಗಳೂರು" : "Challaghatta, Bengaluru") : "";
   const cl = document.getElementById("countLabel"); if (cl) cl.textContent = K ? "ವಿವಾಹಕ್ಕೆ ಇನ್ನು" : "Counting down to the wedding";
   tick();
@@ -654,19 +711,18 @@ render();
   });
 })();
 
-/* Music: auto-plays at 30% volume on load if allowed, else on first tap. */
+/* Music: loads and plays at 30% volume only after opening the doors (or clicking the music button). */
 (function(){
   const a = document.getElementById("song"), m = document.getElementById("bgm");
-  m.volume = 0.3;
+  m.volume = 0.25;
   let off = false;
   const sync = () => { const on = !m.paused; a.classList.toggle("on", on); a.title = on ? "Pause music" : "Play music"; a.setAttribute("aria-label", a.title); };
   const play = () => { const p = m.play(); if (p) p.catch(()=>{}); };
   m.addEventListener("play", sync); m.addEventListener("pause", sync);
   a.addEventListener("click", () => { if (m.paused) { off = false; play(); } else { off = true; m.pause(); } });
-  const first = e => { if (!off && m.paused && !a.contains(e.target)) play(); };
+  const first = e => { if (document.body.classList.contains("doors-locked")) return; if (!off && m.paused && !a.contains(e.target)) play(); };
   ["click","touchend","keydown"].forEach(t => document.addEventListener(t, first));
-  document.addEventListener("visibilitychange", () => { if (document.hidden) { m.pause(); } else if (!off) play(); });
-  play();
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { m.pause(); } else if (!off && !document.body.classList.contains("doors-locked")) play(); });
 
   const doors = document.getElementById("doors");
   if (doors) {
@@ -676,7 +732,7 @@ render();
       doors.classList.add("open");
       document.body.classList.remove("doors-locked");
       off = false;
-      m.volume = 0.3;
+      m.volume = 0.25;
       play();
       setTimeout(() => doors.remove(), 1400);
     };
@@ -703,7 +759,10 @@ render();
     stop = true;
   }, {passive:true}));
   const scrollInvite = () => {
-    if (!stop && scrollY < 10) document.getElementById("invite").scrollIntoView({behavior:"smooth"});
+    if (!stop && scrollY < 10) {
+      const target = document.querySelector("#invite .hostblock .and") || document.querySelector("#invite .hostblock") || document.getElementById("invite");
+      target.scrollIntoView({behavior:"smooth", block:"center"});
+    }
   };
   const intro = document.getAnimations().filter(a => {
     const el = a.effect && a.effect.target;
@@ -721,6 +780,130 @@ render();
   } else {
     Promise.all(intro.map(a => a.finished.catch(()=>{}))).then(scrollInvite);
   }
+})();
+
+/* Cursor flower & heart trail */
+(function(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const glyphs = ["\u{1F338}", "\u2764\uFE0F", "\u{1F33C}", "\u{1F495}", "\u{1F33A}"];
+  let last = 0, idx = 0;
+  const spawn = (x, y) => {
+    const now = performance.now();
+    if (now - last < 75) return;
+    last = now;
+    const s = document.createElement("span");
+    s.className = "trail";
+    s.textContent = glyphs[idx++ % glyphs.length];
+    s.style.left = x + "px";
+    s.style.top = y + "px";
+    s.style.setProperty("--tx", ((Math.random() - 0.5) * 44).toFixed(0) + "px");
+    s.style.setProperty("--tr", ((Math.random() - 0.5) * 50).toFixed(0) + "deg");
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1200);
+  };
+  addEventListener("pointermove", e => { if (e.pointerType === "mouse" || e.pressure > 0) spawn(e.clientX, e.clientY); }, {passive:true});
+  addEventListener("touchstart", e => { if (e.touches && e.touches[0]) spawn(e.touches[0].clientX, e.touches[0].clientY); }, {passive:true});
+})();
+
+/* Hanging toran wishes wall (persisted in localStorage) */
+(function(){
+  const API_URL = "https://script.google.com/macros/s/AKfycbxGtF377KwMfXB7RmHN-mHbotde-3fY6gEEuilckuyh3c2lUpyrWefZtkyy8EE23nQ14A/exec";
+  const KEY = "niharika_abhijith_wishes_v3";
+  const load = () => {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) { const arr = JSON.parse(raw); if (Array.isArray(arr)) return arr; }
+    } catch (e) {}
+    return [];
+  };
+  const save = arr => { try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch (e) {} };
+  const escHtml = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  const list = document.getElementById("wishTags");
+  const form = document.getElementById("wishForm");
+  if (!list || !form) return;
+  let wishes = load();
+  const draw = () => {
+    list.innerHTML = wishes.length
+      ? wishes.map(w => "<div class='wish-tag'><div class='wt-msg'>&ldquo;" + escHtml(w.msg) + "&rdquo;</div><span class='wt-by'>&mdash; " + escHtml(w.name) + "</span></div>").join("")
+      : "<div class='wish-tag'><div class='wt-msg'>Be the first to hang a wish on our wedding toran &hearts;</div></div>";
+  };
+  draw();
+  fetch(API_URL).then(r => r.json()).then(remote => {
+    if (Array.isArray(remote)) {
+      wishes = remote;
+      save(wishes);
+      draw();
+    }
+  }).catch(() => {});
+  const errEl = document.getElementById("wishErr");
+  const blocked = /\b(fuck|shit|bitch|asshole|bastard|idiot|stupid|porn|sex|nude|spam|scam)\b/i;
+  const hasLink = /(https?:\/\/|www\.)/i;
+  const cleanText = s => s.replace(/\s+/g, " ").trim();
+  const wishPool = [
+    "May your love grow stronger and sweeter with every passing year!",
+    "Wishing you a home full of laughter, warmth, and quiet mornings together.",
+    "May every season of your married life bring new reasons to smile.",
+    "Here is to endless patience, deep friendship, and lifelong joy.",
+    "May your bond always be blessed with grace, health, and abundance.",
+    "Wishing Niharika & Abhijith a love story that inspires everyone around them.",
+    "May your shared dreams turn into cherished memories, year after year.",
+    "Sending heartfelt blessings as you step into this beautiful new chapter.",
+    "May your hearts always stay in harmony and your smiles never fade.",
+    "Wishing you both a lifetime of kindness, understanding, and togetherness.",
+    "May your wedding day be the joyful beginning of a golden forever.",
+    "Cheers to a love filled with music, travel, and warm family moments!",
+    "May the Divine shower endless blessings upon your union always.",
+    "Wishing you two a marriage rich with respect, laughter, and adventure.",
+    "May every small moment together feel like a grand celebration of love."
+  ];
+  const genBtn = document.getElementById("wishGen");
+  let lastGen = "";
+  if (genBtn) genBtn.addEventListener("click", () => {
+    const mEl = document.getElementById("wishMsg");
+    if (!mEl) return;
+    const used = new Set(wishes.map(w => w.msg.trim().toLowerCase()));
+    let choices = wishPool.filter(p => !used.has(p.toLowerCase()) && p !== lastGen);
+    if (!choices.length) choices = wishPool.filter(p => p !== lastGen);
+    const pick = choices[Math.floor(Math.random() * choices.length)];
+    lastGen = pick;
+    mEl.value = pick;
+    if (errEl) errEl.textContent = "";
+  });
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const nEl = document.getElementById("wishName"), mEl = document.getElementById("wishMsg");
+    const name = cleanText(nEl.value), msg = cleanText(mEl.value);
+    if (errEl) errEl.textContent = "";
+    if (name.length < 2 || msg.length < 5) {
+      if (errEl) errEl.textContent = "Please enter your name and a short wish.";
+      return;
+    }
+    if (hasLink.test(name) || hasLink.test(msg)) {
+      if (errEl) errEl.textContent = "Links are not allowed in wishes.";
+      return;
+    }
+    if (blocked.test(name) || blocked.test(msg)) {
+      if (errEl) errEl.textContent = "Please keep your wish warm and respectful.";
+      return;
+    }
+    wishes.unshift({ name, msg });
+    save(wishes);
+    draw();
+    nEl.value = ""; mEl.value = "";
+    const btn = document.getElementById("wishBtn");
+    if (btn) { btn.disabled = true; btn.textContent = "Hanging your wish..."; }
+    fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ name, msg })
+    }).then(() => {
+      if (btn) btn.textContent = "Hung on the toran! \u2665";
+    }).catch(() => {
+      if (btn) btn.textContent = "Saved locally \u2665";
+    }).finally(() => {
+      setTimeout(() => { if (btn) { btn.disabled = false; btn.textContent = "Hang your wish \u2665"; } }, 2200);
+    });
+  });
 })();
 </script>
 </body>
